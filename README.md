@@ -34,6 +34,33 @@ with deterministic tiebreak on site ID.
 
 *Private — available on request.*
 
+
+### stockflow — Inventory Management and POS System (2025)
+
+Laravel 13 inventory and point-of-sale system for small retail operations.
+Computed stock from a transaction audit log (no stock column), atomic
+DB::transaction checkout, role-based access control, and sales reporting
+with CSV export. Security audit passed with rate limiting and server-side
+price verification.
+
+- 32 Pest feature tests covering auth, CRUD, POS, inventory, reports, security
+- POS with Alpine.js cart; server-side pricing prevents client-side tampering
+- Dark mode contrast fix for accessibility
+
+*Private — available on request.*
+
+### salary-predictor — ML Salary Prediction with SHAP Explainability (2025)
+
+End-to-end ML pipeline: data cleaning, feature engineering (interaction
+terms, ordinal encoding), XGBoost training (R2=0.976 vs 0.868 baseline),
+SHAP explainability, and a FastAPI serving endpoint with Pydantic v2
+validation. Model loaded once at startup via lifespan hook.
+
+- 15 pytest tests: data pipeline, inference module, API integration
+- SHAP summary, dependence, and waterfall plots
+- No pickle deserialization; model stored as XGBoost native .ubj
+
+*Private — available on request.*
 ---
 
 ## Stack
@@ -43,6 +70,7 @@ with deterministic tiebreak on site ID.
 **Retrieval:** sentence-transformers, BM25, RRF
 **Distributed systems:** CRDTs, version vectors, Lamport clocks, causal delivery
 **Frontend:** HTML, CSS, Tailwind CSS, Alpine.js
+**ML/AI:** XGBoost, SHAP, scikit-learn, FastAPI, Pydantic v2
 **Tooling:** Git, pytest, mypy, ruff, Vite
 
 ---
