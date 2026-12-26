@@ -61,6 +61,7 @@ validation. Model loaded once at startup via lifespan hook.
 - No pickle deserialization; model stored as XGBoost native .ubj
 
 *Private — available on request.*
+
 ---
 
 ## Stack
