@@ -52,15 +52,15 @@ price verification.
 ### salary-predictor — ML Salary Prediction with SHAP Explainability (2025)
 
 End-to-end ML pipeline: data cleaning, feature engineering (interaction
-terms, ordinal encoding), XGBoost training (R2=0.927 vs 0.826 baseline on deduplicated data),
+terms, ordinal encoding), XGBoost training (R2=0.913 vs 0.816 baseline on deduplicated data),
 SHAP explainability, and a FastAPI serving endpoint with Pydantic v2
 validation. Model loaded once at startup via lifespan hook.
 
-- 20 pytest tests: data pipeline, inference module, API integration
+- 22 pytest tests: data pipeline, inference module, API integration
 - SHAP summary, dependence, and waterfall plots
 - Model stored as XGBoost native .ubj; preprocessor stored with joblib (trusted local file only)
 
-[Source on GitHub](https://github.com/dev-terminalzero/salary-predictor)
+[Live demo](https://salary-predictor-6c83.onrender.com) · [Source on GitHub](https://github.com/dev-terminalzero/salary-predictor)
 
 ---
 
