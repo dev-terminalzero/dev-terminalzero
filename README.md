@@ -3,7 +3,7 @@
 3rd year BSIT at Davao Del Norte State University.
 Backend systems, distributed data structures, retrieval pipelines.
 
-[Portfolio](https://earljohn-spec.github.io) · [Email](mailto:earljohnbplaza@gmail.com) · [GitHub](https://github.com/earljohn-spec)
+[Portfolio](https://dev-terminalzero.github.io) · [Email](mailto:earljohnbplaza@gmail.com) · [GitHub](https://github.com/dev-terminalzero)
 
 ---
 
@@ -15,12 +15,12 @@ Retrieval-augmented generation pipeline for technical documents. Dense embedding
 and BM25 sparse retrieval fused via Reciprocal Rank Fusion (k=60). Structural
 chunking follows RFC section boundaries instead of splitting on token count.
 
-- 64 tests, mypy strict, ruff linting
+- 210 tests, mypy strict, ruff linting
 - Python library — import and call, no HTTP server or daemon
 - Retrieval bias documented via ADR; ragas evaluation isolated as optional
   dependency to prevent LangChain from entering the dependency tree
 
-*Private — available on request.*
+[Source on GitHub](https://github.com/dev-terminalzero/rfc-rag-pipeline)
 
 ### convergence-crdt — Op-Based CRDT for Collaborative Text (2025)
 
@@ -28,11 +28,11 @@ RGA (Replicated Growable Array) with causal ordering, out-of-order delivery,
 and fuzz-tested convergence across N sites. Lamport clocks for total ordering
 with deterministic tiebreak on site ID.
 
-- 77 tests including 3-site 50-op fuzz convergence across 5 delivery orderings
+- 151 Python and 32 JavaScript tests, including 3-site 50-op fuzz convergence across 5 delivery orderings
 - Optional WebSocket transport; core engine has zero runtime dependencies
 - SQLite checkpoint persistence; opt-in tombstone garbage collection
 
-*Private — available on request.*
+[Source on GitHub](https://github.com/dev-terminalzero/convergence-crdt)
 
 
 ### stockflow — Inventory Management and POS System (2025)
@@ -52,15 +52,15 @@ price verification.
 ### salary-predictor — ML Salary Prediction with SHAP Explainability (2025)
 
 End-to-end ML pipeline: data cleaning, feature engineering (interaction
-terms, ordinal encoding), XGBoost training (R2=0.976 vs 0.868 baseline),
+terms, ordinal encoding), XGBoost training (R2=0.927 vs 0.826 baseline on deduplicated data),
 SHAP explainability, and a FastAPI serving endpoint with Pydantic v2
 validation. Model loaded once at startup via lifespan hook.
 
-- 15 pytest tests: data pipeline, inference module, API integration
+- 20 pytest tests: data pipeline, inference module, API integration
 - SHAP summary, dependence, and waterfall plots
-- No pickle deserialization; model stored as XGBoost native .ubj
+- Model stored as XGBoost native .ubj; preprocessor stored with joblib (trusted local file only)
 
-*Private — available on request.*
+[Source on GitHub](https://github.com/dev-terminalzero/salary-predictor)
 
 ---
 
@@ -78,9 +78,6 @@ validation. Model loaded once at startup via lifespan hook.
 
 ## Practices
 
-- Tests before merge. All projects ship with full pytest suites
-  and strict type checking.
-- Linting and formatting enforced in CI (ruff).
-- Dependencies pinned in lockfiles.
-- Parameterized SQL everywhere. No pickle deserialization, no shell=True,
-  no live network calls in test suites.
+- Automated test suites run in CI for the public projects.
+- Ruff and strict mypy in CI for rfc-rag-pipeline and convergence-crdt.
+- Lockfile committed for rfc-rag-pipeline.
