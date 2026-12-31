@@ -1,6 +1,6 @@
 # Earl John B. Plaza
 
-BSIT at Davao Del Norte State University.
+BSIT at Davao Del Norte State College.
 Backend systems, distributed data structures, retrieval pipelines.
 
 [Portfolio](https://dev-terminalzero.github.io) ·
